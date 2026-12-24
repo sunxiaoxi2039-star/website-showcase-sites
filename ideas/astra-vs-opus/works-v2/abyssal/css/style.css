@@ -297,5 +297,6 @@ html[lang="en"] .title { letter-spacing: 0; }
 @media (max-width: 480px) {
   .tb-right { display: grid; grid-template-columns: max-content 1fr; column-gap: 3px; line-height: 1.25; }
   .tb-handle { grid-area: 2 / 1 / 3 / -1; font-size: 10px; }
+  .tb-lic { display: none; } /* 手机放不下，对照页和总览页的来源里有 */
 }
 @media (max-width: 380px) { .tb-tag { padding: 0; border: 0; } }

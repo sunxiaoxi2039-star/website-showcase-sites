@@ -35,7 +35,7 @@ assets/             # 3D 案例截图（QQ飞车/CF 为 demo 实跑截图，清�
 ## 出处与许可
 
 - `opus-demos/`、`opuscar-styles/`、`prompts/` 搬自 [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)（2026-09 下旬的版本，© 2026 LemoLab）：代码 MIT，STYLE.md 和影片 CC BY 4.0，许可原文在 `opus-demos/LICENSE`。上游 2.0 版（2026-11-12）起，Markdown 说明文档改成 CC BY-NC 4.0（不许商用），以后要更新这批内容先看新许可。内容没改动，只给两个示例各加了一个播放外壳 `play.html`。
-- yihui-dev/awesome-opus5-5-videos 仓库是 MIT，视频和 Prompt 归各位作者；riba2534、SilentFleetKK 的仓库没写许可证。
+- `data/cases.json` 大部分搬自 [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)：仓库是 MIT，许可原文在 `data/LICENSE-yihui-dev.txt`；视频和 Prompt 归各位作者。riba2534、SilentFleetKK 的仓库没写许可证。
 - 水体模拟那条只有原帖短链，原作者待查。
 
 ## 技术

@@ -14,7 +14,7 @@ GPT-6 Astra（OpenAI，2026-09-03 发布）发布周里，X 上出现了一批�
 
 | 临摹页面 | 原作 | 原作者 | 原帖 |
 |---|---|---|---|
-| `works/abyssal/` 深渊：活着的深海 | ABYSSAL: The Living Deep | @emollick | `x.com/emollick/status/2095673885605630429` |
+| `works/abyssal/` 深渊：活着的深海 | ABYSSAL: The Living Deep | @emollick，在 Token-Gremlin 的开源海面项目（MIT）上扩展 | `x.com/emollick/status/2095673885605630429` |
 | `works/v8-engine/` V8 四冲程剖面 | Interactive V8 Engine | @DilumSanjaya | `x.com/DilumSanjaya/status/2096280244663775423` |
 | `works/seoul-atlas/` 首尔立体地图 | Seoul 3D Atlas | @synabreu | `x.com/synabreu/status/2096557555086725159` |
 | `works/van-gogh-town/` 可以走进去的梵高小镇 | Walk Through Van Gogh | @petergostev | `x.com/petergostev/status/2095776685807346105` |
@@ -66,7 +66,7 @@ GitHub Pages：`https://sunxiaoxi2039-star.github.io/website-showcase-sites/idea
 对第一版不满意，换到 Opus 5.5 重做。为了真正「不看答案」，每件作品派一个**全新上下文的子代理**：看不到第一版的代码、prompt、截图和对话，只拿到原作的公开资料，技术栈自选，交付作品 + `NOTES.md`（思路与心得）+ `PROMPT.md`。
 
 - `compare/index.html` —— 三方对照页：每件作品三栏并排（Astra 原作 / Opus 5 第一版 / Opus 5.5 独立逆向），「三窗同开」全屏同时运行三个版本，下挂 5.5 的心得与 prompt，并标出每件的「起跑线说明」。
-- `compare/originals/` —— 原作截图：轨道核心（用作者公开仓库代码本地运行后截取）、深渊（取自原作仓库 docs/media，MIT，© Token-Gremlin）。
+- `compare/originals/` —— 原作截图：轨道核心（用作者公开仓库代码本地运行后截取）、深渊（取自原作仓库 docs/media，MIT，© Token-Gremlin，许可原文在 `compare/originals/LICENSE-abyssal.txt`）。
 
 各件的起跑线并不相同，对照时要注意：
 
@@ -92,7 +92,8 @@ GitHub Pages：`https://sunxiaoxi2039-star.github.io/website-showcase-sites/idea
 - **统一截图**：两边都在同一台机器、同一脚本、1400×875、加载后等 4 秒截图（`battle/originals/`、`battle/shots/`）。
 - **盲评**：两件作品复制成匿名的「作品 A / B」、抹掉署名字样、随机分配，由新的评审代理实际运行操作后按五项各 10 分打分；合计相差 ≤ 1 分记平局。抽 5 道题对调 A/B 交给另一个新评委复核。
 - **结果**：见对打页记分板。页面开头写明了不公平之处（批量生成 vs 单件精修、评委也是 Claude、雷霆战机原作是多轮迭代），并把「重量级 3 题」与「批量组 17 题」分开计分。
-- **版权**：MiaAI-Lab 与 Ayi1337 的仓库未声明许可证，本站只放自己跑出来的截图用于对比评论并注明出处、链接原作，不复制其代码。
+- **版权**：MiaAI-Lab 与 Ayi1337 的仓库未声明许可证，本站放了它们公开的原题全文，和自己跑出来的截图，用于对比评论并注明出处、链接原作，不复制其代码。
+- **字体**：10 件作品的 `work.html` 里内嵌了 12 款字体，都是 SIL OFL 1.1，清单和许可全文在 `battle/works/FONTS-OFL.txt`。
 - **单件页面**：`battle/works/<slug>/work.html` 是作品本身，一个字没改；`index.html` 是外壳，最上面一条写原题、作者和版权（样式、脚本共用 `works/shell.css`、`works/shell.js`）。
 - **生成脚本**（在会话临时目录，不入库）：`make_brief.py`（对打指令）、`make_judge.py`（匿名 A/B 与评审指令）、`finalize_judge.py`（还原 A/B）、`build_battle.py`（生成对打页）。
 
