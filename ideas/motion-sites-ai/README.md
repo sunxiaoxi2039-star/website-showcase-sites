@@ -11,6 +11,7 @@
 - `prompts/` 是原站公开的 19 份免费提示词原文，`_ref/` 是临摹时留下的原站截图和作品清单，同样归原站和作者所有。
 - 页面最上面有一条一直看得见的中英说明，并加了 `noindex`，不让搜索引擎收录；原来「Go Unlimited」「Premium」一类按钮都指向原站。
 - 仓里没有原站的转载授权记录。
+- `assets/vendor/tailwind.js` 是 Tailwind CSS 3.4.17，MIT 许可，许可原文在旁边的 `tailwind-LICENSE.txt`。
 
 ## 入口
 
