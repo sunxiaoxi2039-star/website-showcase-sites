@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MotionSites AI — Official Premium AI Website Prompts</title>
-<link rel="icon" href="assets/brand/logo.png">
+<title>MotionSites 临摹练习（非官方） · Unofficial practice copy</title>
+<meta name="description" content="这是临摹练习，不是官网。设计、视频、图片、提示词都属于 MotionSites 和各位作者，原站：motionsites.ai。This is a practice copy, not the official site. All designs, videos, images and prompts belong to MotionSites and their authors.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffeed8'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23171717' font-family='sans-serif'%3E临%3C/text%3E%3C/svg%3E">
 <script src="assets/vendor/tailwind.js"></script>
 <script>
 tailwind.config = {
@@ -30,6 +32,21 @@ tailwind.config = {
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: rgba(232,64,13,.35); }
+
+  /* ===== 出处说明条：一直贴在最上面，弹窗打开时也不被盖住 ===== */
+  #notice { position: sticky; top: 0; z-index: 60; background: #ffeed8; color: #171717; }
+  #notice .in { max-width: 1440px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #notice p { margin: 0; font-size: 13px; line-height: 1.5; }
+  #notice p:first-child { font-weight: 600; }
+  #notice a { flex: none; padding: 7px 16px; border-radius: 999px; background: #171717; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; }
+  #notice a:hover { opacity: .85; }
+  @media (min-width: 640px) { #notice .in { padding: 8px 32px; } }
+  @media (max-width: 639px) {
+    #notice p { font-size: 12px; line-height: 1.4; }
+    #notice .in { gap: 12px; }
+    #notice a { padding: 7px 13px; font-size: 12px; }
+    #notice a span { display: block; }
+  }
 
   /* ===== Hero gradient text (mouse-following radial) ===== */
   .grad-text {
@@ -116,8 +133,8 @@ tailwind.config = {
   }
 
   /* ===== detail modal ===== */
-  #modal { transition: opacity .25s; }
-  #modal .panel { transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .25s; }
+  #modal { transition: opacity .25s; top: var(--notice-h, 56px); }
+  #modal .panel { transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .25s; max-height: calc(100vh - var(--notice-h, 56px) - 2rem); overflow-y: auto; }
 
   /* subtle scrollbar */
   ::-webkit-scrollbar { width: 10px; }
@@ -127,31 +144,43 @@ tailwind.config = {
 </head>
 <body class="bg-background text-foreground min-h-screen">
 
+<!-- ================= 出处说明：临摹练习，非官方（一直看得见，别删） ================= -->
+<div id="notice" role="note">
+  <div class="in">
+    <div>
+      <p lang="zh-CN">这是临摹练习，不是官网。设计、视频、图片、提示词都属于 MotionSites 和各位作者。</p>
+      <p>This is a practice copy, not the official site. All designs, videos, images and prompts belong to MotionSites and their authors.</p>
+    </div>
+    <a href="https://motionsites.ai/" target="_blank" rel="noopener">去原站 <span>Original ↗</span></a>
+  </div>
+</div>
+
 <!-- ================= NAV ================= -->
 <header class="max-w-[1440px] mx-auto px-5 sm:px-8 pt-5">
   <nav class="flex items-center justify-between gap-4">
     <div class="flex items-center gap-7">
-      <a href="#" class="flex items-center shrink-0">
+      <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="flex items-center gap-2.5 shrink-0">
         <img src="assets/brand/logo.png" alt="MotionSites logo" class="h-5 sm:h-6 w-auto">
+        <span class="hidden lg:inline-block text-[9px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground tracking-wide whitespace-nowrap">UNOFFICIAL COPY · 临摹</span>
       </a>
       <div class="hidden sm:flex items-center gap-6 text-sm">
-        <a href="#" class="text-foreground/90 hover:text-foreground transition-colors">Sites</a>
-        <a href="#" class="flex items-center gap-1.5 text-foreground/90 hover:text-foreground transition-colors">Apps
+        <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="text-foreground/90 hover:text-foreground transition-colors">Sites</a>
+        <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="flex items-center gap-1.5 text-foreground/90 hover:text-foreground transition-colors">Apps
           <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground tracking-wide">NEW</span>
         </a>
       </div>
     </div>
     <div class="flex items-center gap-6 text-sm">
-      <a href="#" class="hidden md:block text-muted-foreground hover:text-foreground transition-colors">Sections</a>
-      <a href="#" class="hidden md:block text-muted-foreground hover:text-foreground transition-colors">Backgrounds</a>
-      <a href="#" class="hidden md:flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">Academy
+      <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="hidden md:block text-muted-foreground hover:text-foreground transition-colors">Sections</a>
+      <a href="https://motionsites.ai/backgrounds" target="_blank" rel="noopener" class="hidden md:block text-muted-foreground hover:text-foreground transition-colors">Backgrounds</a>
+      <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="hidden md:flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">Academy
         <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground tracking-wide">NEW</span>
       </a>
-      <a href="#" class="hidden md:block text-muted-foreground hover:text-foreground transition-colors">Contact Us</a>
+      <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="hidden md:block text-muted-foreground hover:text-foreground transition-colors">Contact Us</a>
       <button aria-label="Search" class="text-muted-foreground hover:text-foreground transition-colors">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <a href="#" class="px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity whitespace-nowrap">Go Unlimited</a>
+      <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity whitespace-nowrap">Original site ↗</a>
     </div>
   </nav>
 </header>
@@ -186,14 +215,14 @@ tailwind.config = {
     Build beautiful landing pages in minutes with our ready-to-use prompts. Just copy, paste, and launch.
   </p>
 
-  <a href="#" class="inline-flex items-center gap-2 mt-9 px-7 py-3.5 rounded-full bg-foreground text-background text-[15px] font-medium hover:opacity-90 transition-opacity">
-    Go Unlimited
+  <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-9 px-7 py-3.5 rounded-full bg-foreground text-background text-[15px] font-medium hover:opacity-90 transition-opacity">
+    See the original site · 去原站
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
   </a>
 </section>
 
 <!-- ================= FILTER BAR ================= -->
-<section class="max-w-[1440px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-3 pb-5">
+<section class="max-w-[1440px] mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-3 pb-5">
   <div class="relative inline-flex items-center p-1 rounded-full border border-border" id="seg">
     <button class="seg-btn relative px-5 py-1.5 text-sm font-medium rounded-full transition-colors whitespace-nowrap seg-active">Featured</button>
     <button class="seg-btn relative px-5 py-1.5 text-sm font-medium rounded-full transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground">Popular</button>
@@ -217,8 +246,9 @@ tailwind.config = {
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer class="border-t border-border py-8 mt-8 text-center text-sm text-muted-foreground">
-  <p>Built with Design Rocket 🚀</p>
+<footer class="border-t border-border py-8 mt-8 px-5 text-center text-sm text-muted-foreground leading-relaxed">
+  <p lang="zh-CN">非官方临摹练习，这里不卖任何东西。设计、视频、图片、提示词的版权归 <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-foreground">MotionSites</a> 和各位作者。</p>
+  <p>Unofficial practice copy. Nothing is for sale here. All designs, videos, images and prompts are © MotionSites and their authors.</p>
 </footer>
 
 <!-- ================= DETAIL MODAL ================= -->
@@ -230,10 +260,15 @@ tailwind.config = {
       <p id="mCat" class="text-muted-foreground text-sm mt-1"></p>
       <p class="flex items-center gap-1.5 text-muted-foreground text-sm mt-5">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4a5 5 0 1 1 7.5-6.6 5 5 0 1 1 7.5 6.6Z"/></svg>
-        <span id="mLikes"></span>&nbsp;likes
+        <span id="mLikes"></span>&nbsp;likes on MotionSites
       </p>
       <button id="mAction" class="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity"></button>
-      <p id="mCreator" class="mt-auto pt-6 text-muted-foreground text-xs"></p>
+      <a id="mOrigin" target="_blank" rel="noopener"></a>
+      <div class="mt-auto pt-6 text-muted-foreground text-xs leading-relaxed">
+        <p>作者 Author：<span id="mCreator" class="text-foreground font-medium"></span></p>
+        <p class="break-words">原作 Original：<a id="mLink" target="_blank" rel="noopener" class="text-foreground underline underline-offset-2"></a></p>
+        <p class="mt-1.5">版权归原作者和 MotionSites，这里只是临摹练习。<br>Rights belong to the author and MotionSites; this is a practice copy.</p>
+      </div>
     </div>
     <div class="relative bg-neutral-900 min-h-[280px] sm:min-h-[420px]" id="mMedia"></div>
     <button data-close class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center transition-colors">
@@ -250,6 +285,17 @@ tailwind.config = {
 /* ============ render grid ============ */
 const grid = document.getElementById('grid');
 
+/* ============ 出处：作者与原站链接 ============ */
+const ORIGIN = 'https://motionsites.ai/';
+const originOf = c => `${ORIGIN}?prompt=${encodeURIComponent(c.slug)}`;
+const authorOf = c => c.creator || 'MotionSites';
+
+/* 说明条有多高，弹窗就往下让多少 */
+const notice = document.getElementById('notice');
+const syncNotice = () => document.documentElement.style.setProperty('--notice-h', notice.offsetHeight + 'px');
+syncNotice();
+new ResizeObserver(syncNotice).observe(notice);
+
 const copyIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
 const lockIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
 
@@ -265,7 +311,7 @@ function cardHTML(c, IDX) {
         class="thumb-media absolute inset-0 w-full h-full object-cover object-top">`)
     : `<div class="thumb-media absolute inset-0 bg-neutral-800"></div>`;
   const btn = c.premium
-    ? `<button data-act="premium" class="flex items-center gap-1.5 bg-secondary hover:bg-accent text-muted-foreground hover:text-foreground px-3 py-2 rounded-xl text-sm font-medium transition-colors">${lockIcon}Premium</button>`
+    ? `<a data-act="origin" href="${originOf(c)}" target="_blank" rel="noopener" title="付费作品，去原站看 · Premium on MotionSites" class="flex items-center gap-1.5 bg-secondary hover:bg-accent text-muted-foreground hover:text-foreground px-3 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap">${lockIcon}Premium ↗</a>`
     : `<button data-act="copy" data-title="${c.title}" class="flex items-center gap-1.5 bg-secondary hover:bg-accent text-muted-foreground hover:text-foreground px-3 py-2 rounded-xl text-sm font-medium transition-colors">${copyIcon}Copy</button>`;
   const thumbInner = c.slug === 'oyla'
     ? `<img src="assets/cards/oyla-frame1.jpg" alt="OYLA" class="oyla-frame oyla-f1">
@@ -288,19 +334,22 @@ function cardHTML(c, IDX) {
 }
 
 const promoRocket = `
-  <a href="#" data-act="promo" class="h-full flex flex-col items-start justify-between gap-10 p-6 bg-neutral-900 rounded-2xl border border-border hover:border-white/20 transition-colors group relative overflow-hidden">
+  <a href="https://motionsites.ai/" target="_blank" rel="noopener" class="h-full flex flex-col items-start justify-between gap-10 p-6 bg-neutral-900 rounded-2xl border border-border hover:border-white/20 transition-colors group relative overflow-hidden">
     <div class="absolute inset-0 opacity-60 pointer-events-none"
          style="background:radial-gradient(120% 90% at 0% 100%, rgba(120,80,255,.28), transparent 55%), radial-gradient(100% 80% at 100% 0%, rgba(232,64,13,.14), transparent 50%);"></div>
-    <img src="assets/brand/design-rocket.png" alt="Design Rocket" class="h-6 w-auto z-10">
+    <div class="flex flex-col items-start gap-3 z-10">
+      <img src="assets/brand/design-rocket.png" alt="Design Rocket" class="h-6 w-auto">
+      <span class="text-[11px] text-muted-foreground">原站上的广告位 · Ad on the original site</span>
+    </div>
     <div class="flex flex-col gap-3 z-10">
       <h3 class="text-white text-xl font-semibold leading-snug">Learn to design beautiful Websites using AI tools.</h3>
       <p class="text-muted-foreground text-sm">Master AI-powered design</p>
-      <span class="w-fit px-5 py-2.5 bg-foreground text-background text-sm font-medium rounded-lg group-hover:opacity-90 transition-opacity">Start Learning for Free</span>
+      <span class="w-fit px-5 py-2.5 bg-foreground text-background text-sm font-medium rounded-lg group-hover:opacity-90 transition-opacity">See it on MotionSites ↗</span>
     </div>
   </a>`;
 
 const promoBackgrounds = `
-  <a href="#" data-act="promo" class="sm:col-span-2 h-full flex flex-col items-start justify-between gap-10 p-6 bg-neutral-900 rounded-2xl border border-border hover:border-white/20 transition-colors group relative overflow-hidden min-h-[220px]">
+  <a href="https://motionsites.ai/backgrounds" target="_blank" rel="noopener" class="sm:col-span-2 h-full flex flex-col items-start justify-between gap-10 p-6 bg-neutral-900 rounded-2xl border border-border hover:border-white/20 transition-colors group relative overflow-hidden min-h-[220px]">
     <div class="absolute inset-0 opacity-50 pointer-events-none"
          style="background:radial-gradient(110% 100% at 100% 100%, rgba(80,120,255,.22), transparent 55%), radial-gradient(90% 70% at 0% 0%, rgba(208,178,255,.12), transparent 50%);"></div>
     <div class="flex items-center gap-2 z-10">
@@ -309,7 +358,7 @@ const promoBackgrounds = `
     </div>
     <div class="flex flex-col gap-3 z-10">
       <h3 class="text-white text-xl font-semibold leading-snug max-w-sm">Animated backgrounds designed to convert, impress, and amaze.</h3>
-      <span class="w-fit px-5 py-2.5 bg-foreground text-background text-sm font-medium rounded-lg group-hover:opacity-90 transition-opacity">Explore Videos</span>
+      <span class="w-fit px-5 py-2.5 bg-foreground text-background text-sm font-medium rounded-lg group-hover:opacity-90 transition-opacity">Explore on MotionSites ↗</span>
     </div>
   </a>`;
 
@@ -355,6 +404,7 @@ async function getPrompt(c) {
 /* ============ grid clicks: buttons vs open modal ============ */
 grid.addEventListener('click', e => {
   const btn = e.target.closest('[data-act]');
+  if (btn && btn.dataset.act === 'origin') return; // 去原站的链接，交给浏览器打开
   if (btn) {
     e.preventDefault();
     e.stopPropagation();
@@ -364,12 +414,8 @@ grid.addEventListener('click', e => {
     if (act === 'copy' && c) {
       getPrompt(c).then(text => {
         navigator.clipboard.writeText(text || `Prompt for "${c.title}"`).catch(() => {});
-        showToast(text ? 'Full prompt copied to clipboard ✓' : 'Prompt unavailable');
+        showToast(text ? `Full prompt copied ✓ © ${authorOf(c)}` : 'Prompt unavailable');
       });
-    } else if (act === 'premium') {
-      showToast('This is a Premium prompt — Go Unlimited to unlock 🔒');
-    } else if (act === 'promo') {
-      showToast('External link disabled in this replica');
     }
     return;
   }
@@ -387,11 +433,19 @@ function openModal(c) {
   document.getElementById('mTitle').textContent = c.title;
   document.getElementById('mCat').textContent = c.cat;
   document.getElementById('mLikes').textContent = c.likes != null ? c.likes : '—';
-  document.getElementById('mCreator').textContent = c.creator ? `Design by ${c.creator}` : '';
+  document.getElementById('mCreator').textContent = authorOf(c);
+  const link = document.getElementById('mLink');
+  link.href = originOf(c);
+  link.textContent = originOf(c).replace('https://', '');
+  // 免费作品：复制提示词 + 看原作；付费作品：只给去原站的入口
   const actBtn = document.getElementById('mAction');
-  actBtn.innerHTML = c.free
-    ? `${copyIcon} Copy full prompt`
-    : `${lockIcon} Go Unlimited`;
+  actBtn.innerHTML = `${copyIcon} Copy full prompt`;
+  actBtn.style.display = c.free ? '' : 'none';
+  const origin = document.getElementById('mOrigin');
+  origin.href = originOf(c);
+  origin.innerHTML = c.free ? '看原作 · View original ↗' : `${lockIcon} Premium · 去原站看 ↗`;
+  origin.className = 'w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium hover:opacity-90 transition-opacity '
+    + (c.free ? 'mt-2 border border-border text-foreground' : 'mt-6 bg-foreground text-background');
   const media = document.getElementById('mMedia');
   media.innerHTML = c.video
     ? `<video src="${c.video}" ${c.poster ? `poster="${c.poster}"` : ''} autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover object-top"></video>`
@@ -420,14 +474,11 @@ modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) clo
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
 document.getElementById('mAction').addEventListener('click', () => {
   if (!modalCard) return;
-  if (modalCard.free) {
-    getPrompt(modalCard).then(text => {
-      navigator.clipboard.writeText(text || '').catch(() => {});
-      showToast(text ? 'Full prompt copied to clipboard ✓' : 'Prompt unavailable');
-    });
-  } else {
-    showToast('This is a Premium prompt — Go Unlimited to unlock 🔒');
-  }
+  const c = modalCard;
+  getPrompt(c).then(text => {
+    navigator.clipboard.writeText(text || '').catch(() => {});
+    showToast(text ? `Full prompt copied ✓ © ${authorOf(c)}` : 'Prompt unavailable');
+  });
 });
 
 /* ============ segmented filter ============ */

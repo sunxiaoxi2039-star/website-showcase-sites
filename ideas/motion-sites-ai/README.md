@@ -1,8 +1,16 @@
-# AI Motion Sites 致敬站（motion-sites-ai）
+# MotionSites 临摹练习（非官方，motion-sites-ai）
 
 ## 简介
 
-一个面向灵感沉淀的视觉交互站，展示临摹/致敬性质的作品卡片与视频素材。
+照着 motionsites.ai 首页做的临摹练习，**不是官网**，这里不卖任何东西。
+
+## 出处与版权
+
+- 原站：https://motionsites.ai/ 。页面设计、logo、视频、图片、点赞数、提示词都来自原站，版权归 MotionSites 和各位作者。
+- 作者：有署名的作品写在 `data.js` 的 `creator`（@AmirMushich、seanaiux、@elayadesigns），没有署名的按「MotionSites」标。每张卡片的弹窗里都写了作者和原站该作品的链接（`https://motionsites.ai/?prompt=<slug>`）。
+- `prompts/` 是原站公开的 19 份免费提示词原文，`_ref/` 是临摹时留下的原站截图和作品清单，同样归原站和作者所有。
+- 页面最上面有一条一直看得见的中英说明，并加了 `noindex`，不让搜索引擎收录；原来「Go Unlimited」「Premium」一类按钮都指向原站。
+- 仓里没有原站的转载授权记录。
 
 ## 入口
 
@@ -14,7 +22,8 @@
 
 ## 更新时间
 
-- 2026-08-15
+- 2026-08-15 收录
+- 2026-12-24 标明临摹练习、补作者和原站链接
 
 ## 说明
 
