@@ -11,8 +11,24 @@
     <link rel="modulepreload" crossorigin href="./assets/three-dTCwf8L3.js">
     <link rel="modulepreload" crossorigin href="./assets/controls-DJj-8SWy.js">
     <link rel="stylesheet" crossorigin href="./assets/index-DTMudkn4.css">
+    <style>
+      .src { margin: 8px 0 0; color: #66705a; font-size: 11px; line-height: 1.6; letter-spacing: .02em; }
+      .src a { color: inherit; text-underline-offset: 3px; }
+      .src a:hover { color: #3f5a3c; }
+      @media (max-width: 760px) { .src { margin-top: 5px; } .src span { display: block; } }
+    </style>
   </head>
   <body>
     <div id="app"></div>
+    <p class="src" id="src" hidden>题目：<a href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">数字生命卡兹克的实测文章 ↗</a> <span>版权归原作者，画面和代码是自己做的</span></p>
+    <script type="module">
+      // 出处：界面是打包好的脚本画的，等它画完再放到标题下面。重新构建时要带上这一段
+      const place = () => {
+        const title = document.querySelector('.project-bar .project-title');
+        if (!title) return requestAnimationFrame(place);
+        title.after(Object.assign(document.getElementById('src'), { hidden: false }));
+      };
+      place();
+    </script>
   </body>
 </html>
