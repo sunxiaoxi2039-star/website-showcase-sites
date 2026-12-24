@@ -16,11 +16,76 @@
       .src a { color: inherit; text-underline-offset: 3px; }
       .src a:hover { color: #3f5a3c; }
       @media (max-width: 760px) { .src { margin-top: 5px; } .src span { display: block; } }
-    </style>
+    /* 字号不小于 12，灰字调深 */
+.product-name, .product-name > span, .header-note, .eyebrow, .live-badge, .project-facts small, .project-facts .style-fact small,
+.project-facts strong > span, .sidebar-heading div > span, .room-name small, .room-area, .room-area small, .small-label,
+.sidebar-bottom p, .sidebar-bottom .collection-no, .view-indicator, .material-control button, .panel-heading, .panel-heading > span,
+.display-panel .setting-row label, .display-panel .daynight button, .display-panel .lighting-note, .detail-top, .detail-panel p,
+.swatches small, .room-detail-title small, .detail-meta, .primary-button, .room-detail .primary-button, .text-button, .object-back,
+.object-specs, .object-list-item, .room-label, .compass, .compass-e, .scale, .scale small, .model-caption > span, .model-caption small,
+.view-switch button, .navigation-hint, .walk-banner, .walk-banner kbd, .walk-copy, .walk-banner button, .footer,
+.footer > span:last-child, .toast, .help-grid p, .src { font-size: 12px; letter-spacing: 0; }
+body:not(.night) :is(.product-name > span, .eyebrow, .project-facts small, .room-name small, .room-area, .small-label, .sidebar-bottom p,
+.collection-no, .view-indicator, .lighting-note, .detail-top, .detail-panel p, .detail-meta, .object-specs, .text-button, .compass,
+.scale, .model-caption small, .navigation-hint, .footer, .material-control button:not(.selected), .view-switch button:not(.selected),
+.daynight button:not(.selected)) { color: #5d6850; }
+
+/* 电脑 */
+@media (min-width: 761px) {
+  .room-area { white-space: nowrap; }
+  .model-caption { left: 132px; }
+  .navigation-hint { left: 50%; right: auto; bottom: 84px; transform: translateX(-50%); white-space: nowrap; }
+  .stage:has(#walk-banner:not([hidden])) .navigation-hint { display: none; }
+}
+/* 矮屏幕（笔记本）：收掉装饰文字，给房间说明让位 */
+@media (min-width: 761px) and (max-height: 860px) {
+  .sidebar-bottom, .lighting-note, .detail-panel .detail-top, .swatches { display: none; }
+  .display-panel { padding-bottom: 14px; }
+  .detail-panel { top: 228px; }
+  .detail-panel p { line-height: 1.8; }
+}
+
+/* 手机 */
+@media (max-width: 760px) {
+  .project-facts strong { white-space: nowrap; }
+  .header-divider, .product-name, .view-indicator, .compass, .scale, .lighting-note, .footer > span:last-child, .walk-banner kbd { display: none !important; }
+  .project-bar { height: auto; min-height: 104px; padding: 12px 18px; }
+  .material-control { top: 12px; left: 15px; }
+  .material-control button { min-height: 40px; }
+  .stage-topline { top: 17px; }
+  .mobile-sidebar { width: 42px; height: 42px; }
+  .display-panel { top: 70px; left: 15px; right: 15px; grid-template-columns: 1fr 1fr; gap: 8px 18px; padding: 8px 12px; }
+  .display-panel .setting-row { min-height: 40px; justify-content: space-between; }
+  .display-panel .switch { width: 44px; height: 26px; border-radius: 13px; padding: 3px; }
+  .display-panel .switch span { width: 20px; height: 20px; }
+  .display-panel .switch.on span { transform: translate(18px); }
+  .display-panel .daynight { grid-column: 1 / -1; }
+  .display-panel .daynight button { min-height: 40px; }
+  .room-label { padding: 5px 7px; gap: 4px; }
+  .room-label span { display: none; }
+  .bottom-toolbar { bottom: 12px; }
+  .view-switch button { min-height: 40px; }
+  .bottom-toolbar > .icon-button { width: 36px; height: 40px; }
+  .navigation-hint { bottom: 72px; }
+  /* 房间说明改成底部一条，走进房间就收起 */
+  .detail-panel.room-detail { left: 15px; right: 15px; width: auto; bottom: 72px; max-height: 250px; padding: 12px 14px; }
+  .detail-panel.room-detail p { line-height: 1.7; }
+  .detail-panel.room-detail h2 { margin: 4px 0; }
+  .detail-panel.room-detail .detail-top { display: none; }
+  .detail-panel.room-detail .primary-button { min-height: 42px; }
+  .stage:has(.detail-panel.room-detail) .navigation-hint { display: none; }
+  .stage:has(#walk-banner:not([hidden])) :is(.detail-panel, .material-control) { display: none; }
+  .walk-banner { top: 12px; left: 15px; padding: 0 10px; }
+  .walk-banner button { min-height: 44px; padding-right: 6px; }
+  .walk-controls { bottom: 72px; left: 50%; grid-template-columns: repeat(3, 46px); }
+  .walk-controls button { height: 44px; }
+}
+
+</style>
   </head>
   <body>
     <div id="app"></div>
-    <p class="src" id="src" hidden>题目：<a href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">数字生命卡兹克的实测文章 ↗</a> <span>版权归原作者，画面和代码是自己做的</span></p>
+    <p class="src" id="src" hidden>题目：<a href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">数字生命卡兹克的实测文章 ↗</a> <span>版权归原作者，页面由 AI 助手 Codex 写成</span></p>
     <script type="module">
       // 出处：界面是打包好的脚本画的，等它画完再放到标题下面。重新构建时要带上这一段
       const place = () => {

@@ -10,7 +10,7 @@
 
 ## 出处
 
-- 题目不是自己出的，来自数字生命卡兹克的文章[《实测GPT-6 Astra：曾经的那个OpenAI，回来了》](https://www.huxiu.com/article/4888844.html)（虎嗅，2026-09-05），版权归原作者。画面和代码是自己做的。
+- 题目不是自己出的，来自数字生命卡兹克的文章[《实测GPT-6 Astra：曾经的那个OpenAI，回来了》](https://www.huxiu.com/article/4888844.html)（虎嗅，2026-09-05），版权归原作者。页面由 AI 编程助手 Codex 写成。
 - 标题下面那行出处直接写在 `index.html` 里，下次重新构建要带上。
 - 打包进来的 three.js r180 是 MIT 许可，许可原文在 `assets/three-LICENSE.txt`（打包时把文件头里的许可声明删掉了，所以单独放一份）。
 

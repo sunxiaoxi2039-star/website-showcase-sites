@@ -20,7 +20,42 @@
       .src { flex-direction: column; align-items: flex-end; gap: 3px; }
       .interface > footer { bottom: 12px; }
     }
-  </style>
+  /* 字号不小于 12，灰字调亮，压在月面上的字加暗影 */
+.wordmark small, .top-location, .live, .eyebrow, .intro p, .telemetry-heading, .sim-label, .data-label, .telemetry-data small,
+.telemetry-minor, .telemetry-minor small, .telemetry-footer, .caption-index, .vehicle-caption p, .compass-ring > span, .compass > span,
+.playback-text > span, .playback-text small, #speed-button, .mode, .mode kbd, footer, #show-ui, #toast, #loading p,
+.guide-controls > div, .guide-controls > div > span + span, .guide-controls kbd, .guide-settings, .guide-settings select,
+dialog .guide-note, dialog .eyebrow, .tex-src { font-size: 12px; }
+.wordmark small, .top-location, .live, .eyebrow, .intro p, .telemetry-heading, .sim-label, .data-label, .telemetry-data small, .telemetry-minor,
+.telemetry-minor small, .telemetry-footer, .caption-index, .vehicle-caption p, .compass > span, .playback-text small, #speed-button, .mode,
+.mode kbd, footer, footer b, .tex-src, dialog > p, dialog .guide-note, .guide-controls > div { color: #ccd1d0; letter-spacing: .04em; }
+.mode.active { color: #e1c596; }
+.intro, .telemetry, .vehicle-caption, .compass, footer { text-shadow: 0 0 10px #000, 0 1px 3px #000; }
+.footer-center, .coordinates { display: none; }
+.right-tools { top: auto; bottom: 122px; }
+.compass { right: 104px; bottom: 126px; }
+
+/* 手机：藏掉走不动的「自由漫游」和罗盘，按钮放大 */
+@media (max-width: 640px), (hover: none) {
+  [data-mode="free"], .guide-controls > div:nth-child(n+4), .hide-ui { display: none; }
+}
+@media (max-width: 640px) {
+  .compass, .playback-text small { display: none; }
+  .telemetry { top: 92px; right: 14px; width: 108px; padding: 10px; border-radius: 8px; background: #0a0d0fb3; }
+  .intro p { max-width: 210px; line-height: 1.6; }
+  .vehicle-caption { bottom: 200px; }
+  .right-tools { right: 12px; bottom: 196px; gap: 2px; }
+  .right-tools .icon-button { width: 42px; height: 42px; background: #0a0d0f80; }
+  .bottom-controls { bottom: 62px; height: 122px; }
+  .playback { height: 46px; }
+  .playback > button:first-child { width: 44px; height: 44px; }
+  #speed-button { min-width: 44px; min-height: 40px; }
+  .mode { min-height: 44px; }
+  footer { flex-direction: column; align-items: flex-start; gap: 4px; bottom: 10px; }
+  .src { flex-direction: row; align-items: center; gap: 14px; }
+}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -28,9 +63,9 @@
   <div class="vignette" aria-hidden="true"></div>
   <div class="interface">
     <header class="topbar">
-      <a class="wordmark" href="#" aria-label="SELENE 返回初始视角"><svg class="brand-symbol" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="12" stroke="currentColor" stroke-width="1.3"/><ellipse cx="19" cy="19" rx="20" ry="6" transform="rotate(-40 19 19)" stroke="currentColor" stroke-width="1.3"/><circle cx="27.9" cy="9.2" r="2.5" fill="#e7be77"/></svg><span>SELENE<small>LUNAR EXPLORATION PROGRAM</small></span></a>
+      <a class="wordmark" href="#" aria-label="SELENE 返回初始视角"><svg class="brand-symbol" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="12" stroke="currentColor" stroke-width="1.3"/><ellipse cx="19" cy="19" rx="20" ry="6" transform="rotate(-40 19 19)" stroke="currentColor" stroke-width="1.3"/><circle cx="27.9" cy="9.2" r="2.5" fill="#e7be77"/></svg><span>SELENE<small>虚构场景 · 3D 演示</small></span></a>
       <div class="top-location"><span class="tiny-cross">+</span> 地球之外 <span class="slash">/</span> 月球 · 静海</div>
-      <div class="header-right"><span class="live"><i></i> 实时探索</span><button id="info-button" class="icon-button" aria-label="探索指南" title="探索指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button></div>
+      <div class="header-right"><span class="live"><i></i> 实时 3D</span><button id="info-button" class="icon-button" aria-label="探索指南" title="探索指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button></div>
     </header>
     <main class="intro">
       <div class="eyebrow"><span></span> EXPEDITION 001</div>
@@ -39,7 +74,7 @@
       <div class="coordinates"><span>00° 40′ 26.6″ N</span><span>23° 28′ 22.7″ E</span></div>
     </main>
     <aside class="telemetry" aria-label="探测车实时模拟数据">
-      <div class="telemetry-heading"><span class="signal"><i></i><i></i><i></i><i></i></span> 遥测数据 <span class="sim-label">SIM</span></div>
+      <div class="telemetry-heading"><span class="signal"><i></i><i></i><i></i><i></i></span> 遥测数据 <span class="sim-label">模拟</span></div>
       <div class="telemetry-data"><span class="data-label">行驶速度</span><div><strong id="speed-value">0.12</strong><small>m/s</small></div><div class="meter"><span id="speed-meter"></span></div></div>
       <div class="telemetry-data"><span class="data-label">探索距离</span><div><strong id="distance-value">0.0</strong><small>m</small></div></div>
       <div class="telemetry-minor"><span>月面重力</span><span>1.62 <small>m/s²</small></span></div>
@@ -64,7 +99,7 @@
       </div>
       <button class="hide-ui icon-button" id="hide-ui" title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
-    <footer><span id="control-hint"><span class="mouse-icon"></span> 拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 右键平移</span><span class="footer-center">A SMALL STEP. AN INFINITE HORIZON.</span><span><span class="render-status"><i></i> 3D 实时渲染</span><span class="src"><a class="tex-src" href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">题目：卡兹克的实测文章 ↗</a><a class="tex-src" href="https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" target="_blank" rel="noopener">地球贴图：three.js 示例 ↗</a></span></span></footer>
+    <footer><span id="control-hint"><span class="mouse-icon"></span> 拖动旋转 <b>·</b> 滚轮或双指缩放 <b>·</b> 右键或双指平移</span><span class="footer-center">A SMALL STEP. AN INFINITE HORIZON.</span><span><span class="render-status"><i></i> 3D 实时渲染</span><span class="src"><a class="tex-src" href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">题目：卡兹克的实测文章 ↗</a><a class="tex-src" href="https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" target="_blank" rel="noopener">地球贴图：three.js 示例 ↗</a></span></span></footer>
   </div>
   <button id="show-ui" aria-label="显示界面">显示界面 <kbd>H</kbd></button>
   <div id="toast" role="status"></div>
@@ -72,10 +107,10 @@
   <dialog id="guide">
     <button id="close-guide" class="icon-button" aria-label="关闭探索指南"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     <span class="eyebrow">FIELD NOTES / 001</span><h2>欢迎来到月球。</h2><p>一辆探测车，一片未被打扰的旷野。<br>从任何角度，开始你的探索。</p>
-    <div class="guide-controls"><div><span>旋转视角</span><span>鼠标左键拖动</span></div><div><span>靠近 / 远离</span><span>鼠标滚轮 / 双指缩放</span></div><div><span>平移视角</span><span>鼠标右键 / 双指拖动</span></div><div><span>自由漫游</span><span>W A S D 移动 · Q E 升降</span></div><div><span>暂停 / 继续</span><kbd>SPACE</kbd></div><div><span>重置视角 / 隐藏界面</span><span>R / H</span></div></div>
+    <div class="guide-controls"><div><span>旋转视角</span><span>鼠标左键或单指拖动</span></div><div><span>靠近 / 远离</span><span>鼠标滚轮 / 双指缩放</span></div><div><span>平移视角</span><span>鼠标右键 / 双指拖动</span></div><div><span>自由漫游</span><span>W A S D 移动 · Q E 升降</span></div><div><span>暂停 / 继续</span><kbd>SPACE</kbd></div><div><span>重置视角 / 隐藏界面</span><span>R / H</span></div></div>
     <div class="guide-settings"><label for="tracks-toggle">显示月面车辙</label><input type="checkbox" id="tracks-toggle" checked /></div>
     <div class="guide-settings"><label for="quality-select">渲染画质</label><select id="quality-select"><option value="high">精细</option><option value="balanced">流畅</option></select></div>
-    <p class="guide-note">题目来自数字生命卡兹克的文章<a href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">《实测GPT-6 Astra：曾经的那个OpenAI，回来了》↗</a>，版权归原作者；画面和代码是自己做的。这是一个艺术化的月面探索模拟。车辆与地形为程序化三维模型，遥测数值来自当前模拟，不代表真实任务。远处的地球用的是 <a href="https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" target="_blank" rel="noopener">three.js 官方示例的贴图 ↗</a>（three.js 仓库为 MIT 许可）。</p>
+    <p class="guide-note">题目来自数字生命卡兹克的文章<a href="https://www.huxiu.com/article/4888844.html" target="_blank" rel="noopener">《实测GPT-6 Astra：曾经的那个OpenAI，回来了》↗</a>，版权归原作者；画面和代码由 AI 编程助手 Codex 写成。这是一个艺术化的月面探索模拟。车辆与地形为程序化三维模型，遥测数值来自当前模拟，不代表真实任务。远处的地球用的是 <a href="https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" target="_blank" rel="noopener">three.js 官方示例的贴图 ↗</a>（three.js 仓库为 MIT 许可）。</p>
     <button id="start-exploring">继续探索 <span>↗</span></button>
   </dialog>
 </div>
