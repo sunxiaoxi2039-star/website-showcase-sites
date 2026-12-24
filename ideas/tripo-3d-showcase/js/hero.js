@@ -34,7 +34,8 @@ const GRADE = {
     }`,
 };
 
-// Ashima Arts 3D simplex noise（MIT）
+// 三维噪声出自 webgl-noise（Ian McEwan / Ashima Arts，MIT，© 2011 Ashima Arts）
+// https://github.com/ashima/webgl-noise ，许可原文见仓库根目录 THIRD_PARTY_NOTICES.txt
 const SNOISE = /* glsl */`
 vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
 vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}

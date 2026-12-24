@@ -226,6 +226,8 @@ function dialTexture() {
 /* Shaders                                                             */
 /* ------------------------------------------------------------------ */
 
+// snoise 和它前面几个小函数出自 webgl-noise（Ian McEwan / Ashima Arts，MIT，© 2011 Ashima Arts）
+// https://github.com/ashima/webgl-noise ，许可原文见仓库根目录 THIRD_PARTY_NOTICES.txt
 const NOISE = /* glsl */`
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
 vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}

@@ -2,6 +2,7 @@
 
 - [当前状态](NOW.md) · [项目边界](PROJECT.md) · [收藏日志](log/2026-09-21.md) · [出处补齐](log/2026-12-24.md)
 - [本地合集入口](index.html)
+- [别人写的代码片段和许可原文](THIRD_PARTY_NOTICES.txt)
 
 ## Moonlit Forge · 四季小屋
 
