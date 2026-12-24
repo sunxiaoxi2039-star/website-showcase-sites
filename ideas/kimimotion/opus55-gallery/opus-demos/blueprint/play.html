@@ -1,16 +1,25 @@
 <!doctype html>
-<html><head><meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patent Pending: The Cloud Catcher · Lemomo（LemoLab）的示例影片</title>
 <style>
 html,body{margin:0;height:100%;background:#0d1e42;overflow:hidden}
 #box{width:1920px;height:1080px;transform-origin:top left}
 iframe{width:1920px;height:1080px;border:0;display:block}
+#src{display:none;position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 14px;background:#0d1e42;color:#b8cbe4;font:12px/1.6 "PingFang SC","Noto Sans SC",sans-serif;text-align:center}
+#src a{color:#ffd58a}
+.solo #src{display:block}
 </style></head><body>
 <div id="box"><iframe id="f" src="index.html"></iframe></div>
+<p id="src">原作：<a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/blueprint" target="_blank" rel="noopener">Patent Pending: The Cloud Catcher ↗</a>，Lemomo（LemoLab）用 Opus 5.5 做的示例影片 · 代码 MIT，© LemoLab · 这里是学习存档，内容没改动</p>
 <script>
+// 单独打开才显示出处这一行；擂台页内嵌时外面已经写了
+if(self===top)document.documentElement.classList.add('solo');
 // lemo-opuscar 架构：demo 暴露确定性的 window.render(t)，由外部驱动。
 // 本页把它包装成实时播放：READY 后用 rAF 循环喂时间。
 const box=document.getElementById('box'),f=document.getElementById('f');
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);box.style.transform='scale('+s+')';}
+const src=document.getElementById('src');
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-src.offsetHeight)/1080);box.style.transform='scale('+s+')';}
 addEventListener('resize',fit);fit();
 f.addEventListener('load',()=>{
   const w=f.contentWindow;let started=false;
