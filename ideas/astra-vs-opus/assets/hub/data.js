@@ -283,6 +283,13 @@ Interaction: a tempo slider from 52 to 184 BPM, a sustain toggle, pause; users c
   ];
 
   /* ---------------- 第三轮：20 道同题对打 ---------------- */
+  /* 原作者：批量组 17 道都出自 MiaAI-Lab，重量级三道各有其人（和 battle/index.html 的 DATA 一致） */
+  const AYI = { author: 'Ayi1337', repo: 'https://github.com/Ayi1337/gpt6-astra-one-shot-games' };
+  const BY = {
+    batch: { author: 'MiaAI-Lab', repo: 'https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files' },
+    'melon-lab': AYI, mosswing: AYI,
+    thunderfall: { author: 'jackroc', repo: 'https://github.com/jackroc' }
+  };
   const BATTLE = [
     ['form-editorial', 'FORM 编辑排版', 'FORM', 'FORM — The Shape Issue', 'batch', 30.5, 46.0],
     ['abyss-sonar', '深海声呐', 'Abyss', 'Abyss — Listen to the Deep', 'batch', 32.0, 46.5],
@@ -304,7 +311,7 @@ Interaction: a tempo slider from 52 to 184 BPM, a sustain toggle, pause; users c
     ['melon-lab', '瓜体实验室', 'Melon Lab', '瓜体实验室 (Melon Lab)', 'heavy', 40.5, 43.5],
     ['mosswing', '苔翼', 'Mosswing', 'Mosswing', 'heavy', 39.0, 43.5],
     ['thunderfall', '雷霆战机', 'Thunderfall', '雷霆战机 · 天穹远征 / THUNDERFALL', 'heavy', 40.0, 45.5]
-  ].map(r => ({ slug: r[0], zh: r[1], en: r[2], full: r[3], group: r[4], astra: r[5], opus: r[6] }));
+  ].map(r => ({ slug: r[0], zh: r[1], en: r[2], full: r[3], group: r[4], astra: r[5], opus: r[6], ...(BY[r[0]] || BY.batch) }));
 
   /* 可拖动对比滑块用的几对截图 */
   const SLIDES = ['mosswing', 'thunderfall', 'melon-lab', 'eclipse-chamber', 'ring-world', 'pollen-atlas'];

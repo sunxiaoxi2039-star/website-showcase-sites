@@ -93,6 +93,7 @@ GitHub Pages：`https://sunxiaoxi2039-star.github.io/website-showcase-sites/idea
 - **盲评**：两件作品复制成匿名的「作品 A / B」、抹掉署名字样、随机分配，由新的评审代理实际运行操作后按五项各 10 分打分；合计相差 ≤ 1 分记平局。抽 5 道题对调 A/B 交给另一个新评委复核。
 - **结果**：见对打页记分板。页面开头写明了不公平之处（批量生成 vs 单件精修、评委也是 Claude、雷霆战机原作是多轮迭代），并把「重量级 3 题」与「批量组 17 题」分开计分。
 - **版权**：MiaAI-Lab 与 Ayi1337 的仓库未声明许可证，本站只放自己跑出来的截图用于对比评论并注明出处、链接原作，不复制其代码。
+- **单件页面**：`battle/works/<slug>/work.html` 是作品本身，一个字没改；`index.html` 是外壳，最上面一条写原题、作者和版权（样式、脚本共用 `works/shell.css`、`works/shell.js`）。
 - **生成脚本**（在会话临时目录，不入库）：`make_brief.py`（对打指令）、`make_judge.py`（匿名 A/B 与评审指令）、`finalize_judge.py`（还原 A/B）、`build_battle.py`（生成对打页）。
 
 ## 最近更新

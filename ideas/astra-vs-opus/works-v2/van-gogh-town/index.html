@@ -133,7 +133,8 @@
     #topbar { font-size: 11.5px; padding: 0 8px; gap: 6px; }
     #topbar .c strong { font-size: 12.5px; }
     #topbar .tag { font-size: 9.5px; padding: 2px 5px; }
-    #topbar .r .long { display: none; }
+    #topbar .r { display: grid; grid-template-columns: max-content 1fr; column-gap: 3px; line-height: 1.25; }
+    #topbar .r .long { grid-area: 2 / 1 / 3 / -1; font-size: 10px; }
     .intro-card p { font-size: 13.5px; }
     .keys { display: none; }
     #intro { align-items: flex-end; padding-bottom: 36px; background: linear-gradient(0deg, rgba(10,14,40,.92) 0%, rgba(10,14,40,.7) 55%, rgba(10,14,40,0) 100%); }
@@ -156,14 +157,14 @@
     #topbar .tag { padding: 1px 5px; }
     #topbar .rw { gap: 6px; }
   }
-  @media (max-width: 380px) { #topbar .tag { display: none; } }
+  @media (max-width: 380px) { #topbar .tag { font-size: 9px; padding: 0; border: 0; background: none; } }
 </style>
 </head>
 <body>
   <header id="topbar">
     <a class="l" href="../../compare/index.html" data-en="← Compare">← 三方对照</a>
     <div class="c"><strong data-en="&lt;span class=&quot;long&quot;&gt;Walk Through &lt;/span&gt;Van Gogh’s Town">走进梵高的小镇</strong><span class="tag" data-en="Opus 5.5 · Reverse-engineered">Opus 5.5 · 独立逆向</span></div>
-    <div class="rw" data-lang-slot><a class="r" href="https://x.com/petergostev/status/2095776685807346105" target="_blank" rel="noopener" data-en="Original<span class=&quot;long&quot;> @petergostev</span> ↗">原作<span class="long"> @petergostev</span> ↗</a></div>
+    <div class="rw" data-lang-slot><a class="r" href="https://x.com/petergostev/status/2095776685807346105" target="_blank" rel="noopener" data-en="Original<span class=&quot;long&quot;> © @petergostev</span> ↗">原作<span class="long"> © @petergostev</span> ↗</a></div>
   </header>
 
   <main id="app"></main>

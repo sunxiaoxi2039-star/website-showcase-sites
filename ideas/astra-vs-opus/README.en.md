@@ -95,6 +95,7 @@ Data and licensing:
 - **Blind judging**: both works were copied as anonymous "Work A / B" with signatures scrubbed and sides randomly assigned; a new judge agent actually ran and operated them, then scored five criteria at 10 points each; a total gap of ≤ 1 point counts as a tie. Five prompts were re-judged by another new judge with A/B swapped.
 - **Results**: see the scoreboard on the battle page. The page opens with where the contest is unfair (batch generation vs. a single polished piece, the judge is Claude too, Thunderfall's original went through several iterations) and scores the "heavyweight 3" separately from the "batch 17".
 - **Copyright**: the MiaAI-Lab and Ayi1337 repos declare no license, so this site only shows screenshots we captured ourselves, for comparison and commentary, with attribution and links to the originals; none of their code is copied.
+- **Single-work pages**: `battle/works/<slug>/work.html` is the work itself, not a character changed; `index.html` is a shell whose top bar names the original prompt, its author and the copyright (shared `works/shell.css` and `works/shell.js`).
 - **Generation scripts** (kept in the session's temp directory, not committed): `make_brief.py` (battle briefs), `make_judge.py` (anonymous A/B and judging briefs), `finalize_judge.py` (un-blinding A/B), `build_battle.py` (builds the battle page).
 
 ## Recent updates

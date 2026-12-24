@@ -210,7 +210,13 @@ canvas { display: block; }
   .panel { width: calc(100vw - 36px); bottom: 12px; left: 12px; }
   .readout { display: none; }
   .hint { display: none; }
-  .topbar { font-size: 12px; gap: 10px; padding: 10px 12px; }
+  .topbar { font-size: 12px; gap: 8px; padding: 10px 12px; }
+  /* 手机上「OPUS 临摹」放到标题下面一行，作者名可以换行：两样都不能被裁掉 */
+  .topbar .ttl { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; line-height: 1.35; }
+  .topbar .ttl > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .ttl .tag { margin: 2px 0 0; padding: 0 5px; font-size: 10px; letter-spacing: 0; }
+  .topbar .spacer { flex: 1 0 0; }
+  .topbar .spacer + a { flex: none; max-width: 112px; white-space: normal; text-align: right; line-height: 1.35; }
 }
 
 /* 中英切换（双语） */

@@ -85,7 +85,8 @@
     $$('button', chips).forEach(c => c.setAttribute('aria-selected', c.dataset.s === s ? 'true' : 'false'));
     $('#cmpFoot').innerHTML = `
       <span><b>${L(b)}</b> · ${b.group === 'heavy' ? L({ zh: '重量级', en: 'Heavyweight' }) : L({ zh: '批量组', en: 'Batch' })}
-      · <span class="sc"><i>${b.astra.toFixed(1)}</i> : <em>${b.opus.toFixed(1)}</em></span></span>
+      · <span class="sc"><i>${b.astra.toFixed(1)}</i> : <em>${b.opus.toFixed(1)}</em></span>
+      · ${L({ zh: '原作', en: 'Original by' })} <a class="by" href="${b.repo}" target="_blank" rel="noopener">${b.author} ↗</a></span>
       <a href="./battle/index.html#${s}">${L({ zh: '看这场对决', en: 'Open this duel' })} ↗</a>`;
     updateSlideAlt();
   }
@@ -119,6 +120,10 @@
   showSlide(cur);
 
   /* ---------------- 第二轮卡片 ---------------- */
+  const srcOf = w => {  // 原作者和原帖在第一轮的数据里，按 slug 取
+    const o = WORKS.find(x => x.slug === w.slug);
+    return `<p class="v2src">${L({ zh: '原作', en: 'Original by' })} <a href="${o.post}" target="_blank" rel="noopener">${o.author} ↗</a>${L({ zh: '，版权归原作者', en: ' · © the author' })}</p>`;
+  };
   $('#v2grid').innerHTML = V2.map(w => `
     <div class="v2card rv">
       <a class="v2in" href="./compare/index.html#${w.slug}">
@@ -130,6 +135,7 @@
         </div>
         <i class="gloss"></i>
       </a>
+      ${srcOf(w)}
     </div>`).join('');
 
   if (!RM) {

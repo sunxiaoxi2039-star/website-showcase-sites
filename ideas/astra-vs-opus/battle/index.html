@@ -527,7 +527,7 @@ function grid() {
 
 /* ---------- 单题对决 ---------- */
 function viewerHTML(d) {
-  if (PLAY === d.slug) return `<iframe src="works/${d.slug}/index.html" title="${esc(T('Opus 5.5 作品：', 'Opus 5.5 work: ') + nameOf(d))}" allow="autoplay; fullscreen; accelerometer; gyroscope"></iframe>`;
+  if (PLAY === d.slug) return `<iframe src="works/${d.slug}/work.html" title="${esc(T('Opus 5.5 作品：', 'Opus 5.5 work: ') + nameOf(d))}" allow="autoplay; fullscreen; accelerometer; gyroscope"></iframe>`;
   if (!d.shot) return `<div class="cmp" style="--pos:100%"><img src="originals/${d.slug}.jpg" alt="${esc(T('Astra 原作截图', 'Astra original screenshot'))}"></div>`;
   return `<div class="cmp" data-cmp>
       <img src="originals/${d.slug}.jpg" alt="${esc(T('Astra 原作截图', 'Astra original screenshot'))}">
