@@ -32,6 +32,12 @@ opus-demos/         # art-deco / blueprint 可播放代码短片
 assets/             # 3D 案例截图（QQ飞车/CF 为 demo 实跑截图，清明上河图来自作者仓库，水体为原文视频封面）
 ```
 
+## 出处与许可
+
+- `opus-demos/`、`opuscar-styles/`、`prompts/` 搬自 [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)（2026-09 下旬的版本，© 2026 LemoLab）：代码 MIT，STYLE.md 和影片 CC BY 4.0，许可原文在 `opus-demos/LICENSE`。内容没改动，只给两个示例各加了一个播放外壳 `play.html`。
+- yihui-dev/awesome-opus5-5-videos 仓库是 MIT，视频和 Prompt 归各位作者；riba2534、SilentFleetKK 的仓库没写许可证。
+- 水体模拟那条只有原帖短链，原作者待查。
+
 ## 技术
 
 - 纯静态零依赖：原生 HTML/CSS/JS，数据驱动渲染（cases.json + fetch）

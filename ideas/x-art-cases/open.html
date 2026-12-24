@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X 艺术案例十则 · 单件</title>
+<link rel="icon" href="data:,">
+<!-- 「新窗口打开」用的外壳：open.html?n=01&v=final。最上面一条写出处，下面原样放成品页；
+     成品页本身不动（一次成型版说好了一个字不改），所以出处写在这里。数据取自 site/cases.json。 -->
+<style>
+  html, body { margin: 0; height: 100%; background: #efebe3; }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; color: #1b1a17; font: 13px/1.6 "Noto Serif SC", "Songti SC", "SimSun", serif; }
+  .bar { flex: none; display: flex; align-items: center; gap: 14px; min-height: 40px; box-sizing: border-box;
+    padding: 5px max(14px, env(safe-area-inset-right)) 5px max(14px, env(safe-area-inset-left)); border-bottom: 1px solid rgba(27, 26, 23, .2); }
+  .bar p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .bar b { margin-right: 8px; }
+  .bar a { color: inherit; text-underline-offset: 3px; }
+  .bar a:hover, .bar b { color: #b8321f; }
+  .bar .back { flex: none; text-decoration: none; }
+  iframe { flex: 1; display: block; width: 100%; min-height: 0; border: 0; background: #111; }
+  @media (max-width: 640px) { .bar { gap: 8px; padding: 6px 10px; font-size: 11.5px; line-height: 1.55; } .bar b { margin-right: 4px; } .bar .back span { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" id="back" href="index.html" aria-label="回展厅">←<span> 展厅</span></a>
+  <p id="credit">展品布置中……</p>
+</header>
+<iframe id="work" title="成品" allow="autoplay; fullscreen"></iframe>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const VER = { oneshot: '一次成型', fixed: '修正版', final: '精修版' };
+  const q = new URLSearchParams(location.search);
+  const link = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
+  try {
+    const cases = await (await fetch('site/cases.json', { cache: 'no-cache' })).json();
+    const c = (Array.isArray(cases) ? cases : cases.cases).find((x) => x.nn === q.get('n'));
+    const v = c && VER[q.get('v')] && c[q.get('v')] ? q.get('v') : null;
+    if (!v) throw new Error('没有这一件');
+    document.title = `${c.title_cn}（${VER[v]}）· Claude Opus 5.5 照原帖提示词重做`;
+    const tag = Object.assign(document.createElement('b'), { textContent: `Opus 5.5 同题重做 · ${VER[v]}` });
+    $('credit').replaceChildren(tag, '提示词：', link(`${c.title} ↗`, c.post_url), '，作者 ', link(`${c.author} ↗`, `https://x.com/${c.author.slice(1)}`), '，版权归原作者');
+    $('back').href = `index.html#w-${c.slug}`;
+    $('work').title = `${c.title_cn}（${VER[v]}）`;
+    $('work').addEventListener('load', () => $('work').contentWindow?.focus());
+    $('work').src = c[v];
+  } catch (err) {
+    $('credit').textContent = `没找到这件作品，请回展厅重新打开。（${err.message}）`;
+  }
+</script>
+</body>
+</html>

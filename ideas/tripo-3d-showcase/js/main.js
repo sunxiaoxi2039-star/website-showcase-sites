@@ -59,7 +59,7 @@ function chapterHTML(ch) {
         ${ch.v3 ? `<button class="btn" type="button" data-live="v3">${esc(ch.v3.label)}</button>`
           : `<button class="btn" type="button" disabled title="${esc(ch.noV3)}">v3（本章没有）</button>`}
         <button class="btn" type="button" data-stop hidden>■ 停止</button>
-        <a class="btn" href="${liveSrc(ch, ch.v3 ? 'v3' : 'fixed')}" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <a class="btn" href="open.html?n=${ch.nn}&amp;v=${ch.v3 ? 'v3' : 'fixed'}" target="_blank" rel="noopener">新窗口打开 ↗</a>
       </div>
       <p class="player-note">默认只放录像；点按钮才加载实时场景。全页同一时间只跑 1 个，滚出画面自动卸载。${ch.v3 ? '' : esc(ch.noV3)}</p>
     </div>

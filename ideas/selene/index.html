@@ -9,6 +9,13 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script type="module" crossorigin src="./assets/index-CDoC-swN.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DhurEk0y.css">
+  <style>
+    .render-status { display: flex; align-items: center; gap: 9px; }
+    .tex-src { color: #a9b3b6; font-size: 11px; letter-spacing: .02em; text-underline-offset: 3px; }
+    .tex-src:hover { color: #e7be77; }
+    .guide-note a { color: inherit; text-underline-offset: 3px; }
+    @media (max-width: 640px) { .render-status { display: none; } }
+  </style>
 </head>
 <body>
 <div id="app">
@@ -52,7 +59,7 @@
       </div>
       <button class="hide-ui icon-button" id="hide-ui" title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
-    <footer><span id="control-hint"><span class="mouse-icon"></span> 拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 右键平移</span><span class="footer-center">A SMALL STEP. AN INFINITE HORIZON.</span><span class="render-status"><i></i> 3D 实时渲染</span></footer>
+    <footer><span id="control-hint"><span class="mouse-icon"></span> 拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 右键平移</span><span class="footer-center">A SMALL STEP. AN INFINITE HORIZON.</span><span><span class="render-status"><i></i> 3D 实时渲染</span><a class="tex-src" href="https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" target="_blank" rel="noopener">地球贴图：three.js 示例 ↗</a></span></footer>
   </div>
   <button id="show-ui" aria-label="显示界面">显示界面 <kbd>H</kbd></button>
   <div id="toast" role="status"></div>
@@ -63,7 +70,7 @@
     <div class="guide-controls"><div><span>旋转视角</span><span>鼠标左键拖动</span></div><div><span>靠近 / 远离</span><span>鼠标滚轮 / 双指缩放</span></div><div><span>平移视角</span><span>鼠标右键 / 双指拖动</span></div><div><span>自由漫游</span><span>W A S D 移动 · Q E 升降</span></div><div><span>暂停 / 继续</span><kbd>SPACE</kbd></div><div><span>重置视角 / 隐藏界面</span><span>R / H</span></div></div>
     <div class="guide-settings"><label for="tracks-toggle">显示月面车辙</label><input type="checkbox" id="tracks-toggle" checked /></div>
     <div class="guide-settings"><label for="quality-select">渲染画质</label><select id="quality-select"><option value="high">精细</option><option value="balanced">流畅</option></select></div>
-    <p class="guide-note">这是一个艺术化的月面探索模拟。车辆与地形为程序化三维模型，遥测数值来自当前模拟，不代表真实任务。</p>
+    <p class="guide-note">这是一个艺术化的月面探索模拟。车辆与地形为程序化三维模型，遥测数值来自当前模拟，不代表真实任务。远处的地球用的是 <a href="https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" target="_blank" rel="noopener">three.js 官方示例的贴图 ↗</a>（three.js 仓库为 MIT 许可）。</p>
     <button id="start-exploring">继续探索 <span>↗</span></button>
   </dialog>
 </div>

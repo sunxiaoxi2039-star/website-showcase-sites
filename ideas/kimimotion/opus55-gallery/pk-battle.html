@@ -16,6 +16,7 @@
   .head h1{font-size:30px;font-weight:900;margin:12px 0 10px;font-family:"Noto Serif SC",serif}
   .head h1 .vs{color:var(--gold);font-size:22px;margin:0 12px;font-style:italic}
   .head h1 .opus{color:var(--opus)}.head h1 .kimi{color:var(--kimi)}
+  .head p a,.cap a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
   .head p{color:var(--muted);font-size:13.5px;line-height:1.8;max-width:680px;margin:0 auto}
 
   /* 分屏擂台 */
@@ -57,7 +58,7 @@
 
   @media(max-width:900px){
     .arena{grid-template-columns:1fr}
-    .verdict{grid-template-columns:1fr}
+    .verdict{grid-template-columns:1fr!important}
     .head h1{font-size:23px}
     th:nth-child(2),td:nth-child(2){display:none}
   }
@@ -81,7 +82,7 @@ body{padding-bottom:86px}
   <div class="head">
     <div class="kick">Live Demo · Both Running in Real Time</div>
     <h1><span class="opus">Opus 5.5</span><span class="vs">VS</span><span class="kimi">Kimi 2.8</span></h1>
-    <p>左边是 Opus 5.5 官方仓库代表作「工程蓝图」，右边是 Kimi 2.8 现场生成的「生成式花园」。<br>两个 iframe 都在实时运行——点击、移动鼠标，都能交互。</p>
+    <p>左边是 <a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/blueprint" target="_blank" rel="noopener">Lemomo（LemoLab）用 Opus 5.5 做的「工程蓝图」 ↗</a>（开源示例，代码 MIT），右边是 Kimi 2.8 现场生成的「生成式花园」。<br>两个 iframe 都在实时运行——点击、移动鼠标，都能交互。</p>
   </div>
 
   <div class="arena">
@@ -89,7 +90,7 @@ body{padding-bottom:86px}
       <div class="tagbar">
         <div class="who">
           <div class="logo">O</div>
-          <div><div class="name">工程蓝图 · Blueprint</div><div class="sub">lemo-opuscar 仓库官方 Demo</div></div>
+          <div><div class="name">工程蓝图 · Blueprint</div><div class="sub">作者 Lemomo · 开源示例</div></div>
         </div>
         <div class="pill">OPUS 5.5</div>
       </div>
@@ -97,7 +98,7 @@ body{padding-bottom:86px}
         <iframe src="opus-demos/blueprint/play.html" loading="eager"></iframe>
         <div class="note">由人类 Prompt 驱动 · 离线渲染管线生成代码</div>
       </div>
-      <div class="cap"><b>主题：</b>蓝晒图纸上的工程制图活了——白线按制图顺序在普鲁士蓝纸上画出云、雨、起重机。<b>提示词全文开源在 STYLE.md。</b></div>
+      <div class="cap"><b>主题：</b>蓝晒图纸上的工程制图活了——白线按制图顺序在普鲁士蓝纸上画出云、雨、起重机。<b>提示词全文在 <a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/blueprint/STYLE.md" target="_blank" rel="noopener">STYLE.md ↗</a>（CC BY 4.0）。</b></div>
     </div>
     <div class="side kimi">
       <div class="tagbar">

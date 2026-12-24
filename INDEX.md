@@ -1,6 +1,6 @@
 # 网站灵感合集 索引
 
-- [当前状态](NOW.md) · [项目边界](PROJECT.md) · [收藏日志](log/2026-09-21.md)
+- [当前状态](NOW.md) · [项目边界](PROJECT.md) · [收藏日志](log/2026-09-21.md) · [出处补齐](log/2026-12-24.md)
 - [本地合集入口](index.html)
 
 ## Moonlit Forge · 四季小屋
@@ -16,7 +16,7 @@
 
 ## 已有子站
 
-- [AI Motion Sites 致敬站](ideas/motion-sites-ai/index.html)：未修改。
+- [MotionSites 临摹练习（非官方）](ideas/motion-sites-ai/index.html)：原站 https://motionsites.ai/ ，2026-12-24 改名并补出处。
 
 原子站与模型使用子站独立 Git 保存。父仓只保存合集导航和恢复锚点，不把嵌套仓误当作空子模块。
 

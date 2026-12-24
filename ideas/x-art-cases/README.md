@@ -28,5 +28,6 @@
 ## 目录
 
 - `index.html`、`site/`：展示页
+- `open.html`：「新窗口打开」用的外壳，最上面一条写原帖和作者，成品页本身不动
 - `results/<NN-slug>/oneshot|fixed|final/`：各案例可运行的成品页；`NOTES.md` 是生成记录、复评和精修说明
 - `prompts/`：提示词原文存档（含原帖链接、作者、抓取日期）

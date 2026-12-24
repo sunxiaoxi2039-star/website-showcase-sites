@@ -274,7 +274,8 @@ function renderWork(c, total) {
   const setOpenNew = () => {
     const v = c.versions.find((x) => x.key === w.ver);
     // data: 地址不能在新窗口直接打开，占位数据时隐藏该链接
-    if (v && !/^data:/i.test(v.src)) { openNew.href = v.src; openNew.hidden = false; } else { openNew.removeAttribute('href'); openNew.hidden = true; }
+    // 走 open.html 外壳：新窗口里也看得到原帖和作者（测试数据没有外壳，直接开）
+    if (v && !/^data:/i.test(v.src)) { openNew.href = new URLSearchParams(location.search).has('data') ? v.src : `open.html?n=${c.nn}&v=${v.key}`; openNew.hidden = false; } else { openNew.removeAttribute('href'); openNew.hidden = true; }
   };
   const verBox = h('div', { class: 'ver', role: 'group', 'aria-label': '版本切换（三版都由 Claude 写成）' });
   const postHref = safeHttp(c.post_url);

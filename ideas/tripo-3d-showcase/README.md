@@ -32,6 +32,7 @@
 ## 目录
 
 - `index.html`：展示页入口；`viewer.html`：资产区的单模型查看器
+- `open.html`：「新窗口打开」用的外壳，最上面一条写提示词出处和作者，成品页本身不动
 - `results/<章>/oneshot|fixed|v3/`：各章可运行的成品页
 - `tutorials/`：7 份新手教程（Markdown）和配图
 - `media/`：展示页用的截图、录屏、转台视频、开场模型
